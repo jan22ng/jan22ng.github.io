@@ -1,0 +1,386 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>JanGriffin'sPortfolio</title>
+
+<!-- LINK TO ADOBE FONTS PROJECT LINK (IT MAKES THE CUSTOM FONTS WORK) -->    
+<link rel="stylesheet" href="https://use.typekit.net/bjt8lji.css">
+    
+    
+  <style>
+    
+    /* -------------------------------
+       GLOBAL STYLES
+    ------------------------------- */
+      
+    body {
+     font-family: owners-text, sans-serif;
+     font-weight: 500;
+     font-style: normal;
+     margin: 0;
+     background-color: #000000;
+     color: black;
+     overflow-x: hidden;
+    }
+
+    a { text-decoration: none; color: inherit; }
+
+    /* -------------------------------
+       NAV BAR
+    ------------------------------- */
+    nav {
+      font-family: "owners", sans-serif;
+      font-weight: 900;
+      font-style: normal;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      height: 300px;
+      padding: 0 40px;
+      background-color: whitesmoke;
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+    }
+
+    .nav-left img { height: 150px; width: auto; }
+    .nav-right a { color: black; margin-left: 40px; font-weight: 500; letter-spacing: 1px; }
+
+    /* -------------------------------
+       HEADER VIDEO
+    ------------------------------- */
+    #header {
+      position: relative;
+      width: 100%;
+      height: 600px;
+      overflow: hidden;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+
+    #header video { width: 70%; height: 100%; object-fit: cover; }
+
+    /* -------------------------------
+       IMAGE GALLERY
+    ------------------------------- */
+    .masonry-gallery {
+      column-count: 4;
+      column-gap: 20px;
+      padding: 40px;
+    }
+
+    .masonry-item {
+      break-inside: avoid;
+      margin-bottom: 20px;
+      position: relative;
+      opacity: 0;               /* FADE IN START STATE */
+      transform: translateY(20px);
+      transition: opacity 0.8s ease, transform 0.8s ease;
+    }
+
+    /* When visible */
+    .masonry-item.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .masonry-item img {
+      width: 100%;
+      height: auto;
+      border-radius: 4px;
+      display: block;
+      cursor: pointer; /* required for lightbox */
+      background-color: #111;
+    }
+
+    .masonry-caption {
+      font-size: 0.9rem;
+      color: white;
+      margin-top: 8px;
+      text-align: left;
+      opacity: 0.8;
+    }
+
+    /* -------------------------------
+       LIGHTBOX POPUP
+       (overlay hidden until used)
+    ------------------------------- */
+    #lightbox {
+      position: fixed;
+      top: 0; left: 0;
+      width: 100%; height: 100%;
+      background: rgba(0,0,0,0.8);
+      display: none;                /* hidden initially */
+      justify-content: center;
+      align-items: center;
+      z-index: 2000;
+      padding: 30px;
+      box-sizing: border-box;
+    }
+
+    #lightbox.active { display: flex; }
+
+    /* hide the img tag initially to avoid broken icon */
+    #lightbox img { 
+      max-width: 90%;
+      max-height: 90%;
+      border-radius: 6px;
+      display: none; /* will be shown when src is set */
+      object-fit: contain;
+    }
+
+    /* close hint (optional small X) */
+    .lightbox-close {
+      position: absolute;
+      top: 24px;
+      right: 28px;
+      font-size: 28px;
+      color: #fff;
+      cursor: pointer;
+      opacity: 0.9;
+    }
+
+    /* -------------------------------
+       RESPONSIVE BREAKPOINTS
+    ------------------------------- */
+      
+    @media (max-width: 1200px) { .masonry-gallery { column-count: 3; } }
+    @media (max-width: 900px)  { .masonry-gallery { column-count: 2; } }
+    @media (max-width: 600px)  { .masonry-gallery { column-count: 1; padding: 20px; } }
+
+    /* FOOTER */
+    footer {
+      background-color: whitesmoke;
+      text-align: center;
+      padding: 150px;
+      font-size: 0.9rem;
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- NAV -->
+  <nav>
+    <div class="nav-left">
+      <img src="portfolio_logo.png" alt="logo">
+    </div>
+    <div class="nav-right">
+      <a href="index.html">HOME</a>
+      <a href="about_me.html">ABOUT ME</a>
+      <a href="mailto:jan22ng@gmail.com">CONTACT ME</a>
+    </div>
+  </nav>
+
+  <!-- HEADER VIDEO -->
+  <div id="header">
+    <video autoplay loop muted playsinline>
+      <source src="Network_Bumper_Concept.mp4" type="video/mp4">
+      <!-- fallback text -->
+    </video>
+  </div>
+
+  <!-- GALLERY -->
+  <div class="masonry-gallery">
+
+<!-- Image 1 -->
+    <div class="masonry-item">
+      <img src="Memento_Mori_Concept.jpg" alt="Memento Mori Poster" loading="lazy">
+      <div class="masonry-caption">Memento Mori Concept Poster</div>
+    </div>
+
+<!-- IMAGE 2 -->
+    <div class="masonry-item">
+      <img src="MC_Concept.jpg" alt="MC Poster" loading="lazy">
+      <div class="masonry-caption">MC Concept Poster</div>
+    </div>
+
+<!-- IMAGE 3 -->
+    <div class="masonry-item">
+      <img src="Band_Concept.jpg" alt="Band Poster" loading="lazy">
+      <div class="masonry-caption">Band Concept Poster</div>
+    </div>
+      
+<!-- IMAGE 4 -->
+  <div class="masonry-item">
+    <img src="Psychedelic_Image_Composite.jpg" alt="Psychedelic Flower Composite" loading="lazy">
+    <div class="masonry-caption">Psychedelic Flower Composite</div>
+  </div>
+    
+<!-- IMAGE 5 -->
+  <div class="masonry-item">
+    <img src="Riso_Style_Portrait_1.jpg" alt="Riso-Style Portrait 1" loading="lazy">
+    <div class="masonry-caption">Riso-Style Portrait - Red</div>
+  </div>
+    
+<!-- IMAGE 6 -->
+  <div class="masonry-item">
+    <img src="Riso_Style_Portrait_2.jpg" alt="Riso-Style Portrait 2" loading="lazy">
+    <div class="masonry-caption">Riso-Style Portrait - Purple</div>
+  </div>   
+    
+<!-- IMAGE 7 -->
+  <div class="masonry-item">
+    <img src="Riso_Style_Portrait_3.jpg" alt="Riso-Style Portrait 3" loading="lazy">
+    <div class="masonry-caption">Riso-Style Portrait - Light Blue</div>
+  </div>
+    
+<!-- IMAGE 8 -->
+  <div class="masonry-item">
+    <img src="Riso_Style_Portrait_4.jpg" alt="Riso-Style Portrait 4" loading="lazy">
+    <div class="masonry-caption">Riso-Style Portrait - Green</div>
+  </div>
+
+<!-- IMAGE 9 -->
+  <div class="masonry-item">
+    <img src="Riso_Style_Portrait_5.jpg" alt="Riso-Style Portrait 5" loading="lazy">
+    <div class="masonry-caption">Riso-Style Portrait - Orange</div>
+  </div>
+    
+<!-- IMAGE 10 -->
+  <div class="masonry-item">
+    <img src="Compositing_Exercise.jpg" alt="Composite Exercise" loading="lazy">
+    <div class="masonry-caption">Compositing Exercise</div>
+  </div>   
+    
+<!-- IMAGE 11 -->
+  <div class="masonry-item">
+    <img src="Focus_Stacking_Excercise_1.jpg" alt="Green Cola Glass Photo" loading="lazy">
+    <div class="masonry-caption">Focus Stacking Exercise - 01</div>
+  </div>
+    
+<!-- IMAGE 12 -->
+  <div class="masonry-item">
+    <img src="Focus_Stacking_Excercise_2.jpg" alt="Shoe Photo" loading="lazy">
+    <div class="masonry-caption">Focus Stacking Exercise - 02</div>
+  </div>
+    
+<!-- IMAGE 13 -->
+  <div class="masonry-item">
+    <img src="Focus_Stacking_Excercise_3.jpg" alt="Red Dog Speaker Photo" loading="lazy">
+    <div class="masonry-caption">Focus Stacking Exercise - 03</div>
+  </div>
+    
+<!-- IMAGE 14 - WJCA CARD (Front) -->
+  <div class="masonry-item">
+    <img src="WJCA-BC-Front.jpg" alt="WJCA Business Card" loading="lazy">
+    <div class="masonry-caption">WJCA Business Card (Front)</div>
+  </div>
+      
+<!-- IMAGE 15  -->
+  <div class="masonry-item">
+    <img src="Riso_Style_PhotoshootOutake.jpg" alt="Riso-Style Photoshoot Outtake" loading="lazy">
+    <div class="masonry-caption">Riso-Style Photoshoot Outtake</div>
+  </div>
+      
+<!-- IMAGE 16  -->
+  <div class="masonry-item">
+    <img src="Cologne_Ad_Concept.jpg" alt="Cologne Photoshoot" loading="lazy">
+    <div class="masonry-caption">Cologne Photoshoot Concept</div>
+  </div>
+
+<!-- IMAGE 17  -->
+  <div class="masonry-item">
+    <img src="Fashion_Ad_Concept.jpg" alt="Hat Photoshoot" loading="lazy">
+    <div class="masonry-caption">Fashion Photoshoot Concept</div>
+  </div>
+      
+<!-- IMAGE 18  -->
+  <div class="masonry-item">
+    <img src="Y2K_Logo.png" alt="Y2K Logo" loading="lazy">
+    <div class="masonry-caption">Y2K Font Concept</div>
+  </div>
+      
+<!-- IMAGE 19  -->
+  <div class="masonry-item">
+    <img src="Museum_Concept.jpg" alt="Y2K Logo" loading="lazy">
+    <div class="masonry-caption">Museum Poster Concept</div>
+  </div>
+
+    <!-- add the rest of my images by copy&pasting -->
+      
+  </div>
+ 
+<!-- ALL JAVASCRIPT FUNCTIONS -->   
+    
+  <!-- LIGHTBOX OVERLAY -->
+  <div id="lightbox" aria-hidden="true" role="dialog">
+    <div class="lightbox-close" id="lightbox-close" title="Close">✕</div>
+    <!-- img has no src initially and is hidden (display:none) to avoid any broken-image -->
+    <img id="lightbox-img" alt="Enlarged poster">
+  </div>
+
+  <!-- FOOTER -->
+  <footer>
+    &copy; 2025 Jan Griffin. All rights reserved.
+  </footer>
+
+  <!-- JAVASCRIPT: lightbox + fade-in -->
+  <script>
+    // Select elements
+    const lightbox = document.getElementById('lightbox');
+    const lightboxImg = document.getElementById('lightbox-img');
+    const lightboxClose = document.getElementById('lightbox-close');
+
+    // Open lightbox when clicking a gallery image
+    document.querySelectorAll('.masonry-item img').forEach(img => {
+      img.addEventListener('click', () => {
+        // Set the image src only when opening
+        lightboxImg.src = img.src;
+        // Show the image element (ensure no broken icon before src set)
+        lightboxImg.style.display = 'block';
+        // Show the overlay
+        lightbox.classList.add('active');
+        lightbox.setAttribute('aria-hidden', 'false');
+        // Optional: lock body scroll while lightbox is open
+        document.body.style.overflow = 'hidden';
+      });
+    });
+
+    // Close when clicking the dark background (but not when clicking the image)
+    lightbox.addEventListener('click', (e) => {
+      if (e.target === lightbox || e.target === lightboxClose) {
+        closeLightbox();
+      }
+    });
+
+    // Close button
+    lightboxClose.addEventListener('click', closeLightbox);
+
+    // Close on ESC key
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && lightbox.classList.contains('active')) {
+        closeLightbox();
+      }
+    });
+
+    // Close helper
+    function closeLightbox() {
+      // hide overlay
+      lightbox.classList.remove('active');
+      lightbox.setAttribute('aria-hidden', 'true');
+      // hide image and remove src to free memory and avoid any broken state
+      lightboxImg.style.display = 'none';
+      lightboxImg.src = '';
+      // restore body scroll
+      document.body.style.overflow = '';
+    }
+
+    // FADE-IN ON SCROLL (IntersectionObserver)
+    const items = document.querySelectorAll('.masonry-item');
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+        }
+      });
+    }, { threshold: 0.15 });
+
+    items.forEach(item => observer.observe(item));
+  </script>
+
+</body>
+</html>

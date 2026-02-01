@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>About Me</title>
+
+ <!-- LINK TO ADOBE FONTS PROJECT LINK (IT MAKES THE CUSTOM FONTS WORK) -->    
+<link rel="stylesheet" href="https://use.typekit.net/bjt8lji.css">   
+    
+  <style>
+    /* -------------------------------
+       GLOBAL STYLES
+    ------------------------------- */
+    body {
+      margin: 0;
+     font-family: owners-text, sans-serif;
+     font-weight: 500;
+     font-style: normal;
+     margin: 0;
+     background-color: #000000;
+     color: black;
+     overflow-x: hidden;
+      background-color: #000000;
+      color: black;
+      overflow-x: hidden;
+    }
+
+    a {
+      text-decoration: none;
+      color: inherit;
+    }
+
+    /* -------------------------------
+       NAVIGATION BAR
+    ------------------------------- */
+    nav {
+      font-family: "owners", sans-serif;
+      font-weight: 900;
+      font-style: normal;
+      color:black;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      height: 300px;
+      padding: 0 40px;
+      background-color: whitesmoke;
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+    }
+
+    .nav-left img { height: 150px; width: auto; }
+    .nav-right a { color: black; margin-left: 40px; font-weight: 500; letter-spacing: 1px; }
+
+
+    .nav-right a:hover {
+      color: #000000;
+    }
+
+    /* -------------------------------
+       ABOUT SECTION
+    ------------------------------- */
+    .about-container {
+      max-width: 1100px;
+      margin: 80px auto;
+      padding: 40px;
+      border: 2px solid #FFFFFF;
+      border-radius: 12px;
+      background-color: black;
+    }
+
+    .about-section {
+      margin-bottom: 60px;
+      border: 2px solid black;
+      border-radius: 8px;
+      padding: 30px;
+      background-color: black;
+    }
+
+    .about-section h2 {
+      color: white;
+      font-size: 2rem;
+      margin-bottom: 20px;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+    }
+
+    .about-section p {
+      font-size: 1.1rem;
+      line-height: 1.8;
+      color: #E0E0E0;
+      letter-spacing: 0.3px;
+    }
+
+    /* -------------------------------
+       FOOTER
+    ------------------------------- */
+    footer {
+      background-color: whitesmoke;
+      text-align: center;
+      padding: 150px;
+      font-size: 0.9rem;
+    }
+
+    /* -------------------------------
+       RESPONSIVE
+    ------------------------------- */
+    @media (max-width: 800px) {
+      .about-container {
+        padding: 20px;
+      }
+      .about-section h2 {
+        font-size: 1.6rem;
+      }
+      .about-section p {
+        font-size: 1rem;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <!-- NAVIGATION -->
+  <nav>
+    <div class="nav-left">
+      <img src="portfolio_logo.png" alt="Portfolio Logo">
+    </div>
+
+    <div class="nav-right">
+      <a href="index.html">HOME</a>
+      <a href="about_us.html">ABOUT ME</a>
+      <a href="#">CONTACT ME</a>
+    </div>
+  </nav>
+
+  <!-- ABOUT ME CONTENT -->
+  <div class="about-container">
+    <!-- About Us -->
+    <div class="about-section">
+      <h2>About Me</h2>
+      <p>
+        I’m passionate about designing and bringing important, powerful ideas to life. As a visual communication design student at Ramapo College, I’ve built strong experience in graphic design, photography, and digital-to-print processes—skills I’ve applied through both freelance projects and campus involvement. I’ve designed business cards, developed brand visuals, created client-facing presentations, and photographed studio sessions as part of my growing creative practice. Raised in New Jersey, I’m a lifelong film and television enthusiast, and that sense of visual storytelling deeply influences the style, mood, and concepts behind my work. Whether I’m crafting a clean, professional design or experimenting with cinematic inspiration, I’m driven by the goal of turning meaningful ideas into engaging visuals. I’m excited to bring your ideas to life!
+      </p>
+    </div>
+  </div>
+
+  <!-- FOOTER -->
+  <footer>
+    &copy; 2025 Jan Griffin. All rights reserved.
+  </footer>
+
+</body>
+</html>
